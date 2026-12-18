@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Lore Crate - TikTok connected</title><link rel="stylesheet" href="../style.css">
+<style>button{background:#FFC92E;color:#0E0E14;border:0;border-radius:10px;padding:14px 22px;font-size:18px;font-weight:700;cursor:pointer}
+#addr{word-break:break-all;background:#22222E;padding:12px;border-radius:8px;font-size:13px;color:#a9a7a0}</style></head>
+<body><main>
+<h1>LORE <b>CRATE</b></h1>
+<div id="ok">
+<h2>Σχεδόν έτοιμο! / Almost done!</h2>
+<p>1. Πάτα το κουμπί για αντιγραφή. / Press the button to copy.</p>
+<p><button id="copy">Αντιγραφή / Copy</button> <span id="done" class="muted"></span></p>
+<p>2. Γύρνα στο PowerShell, κάνε δεξί κλικ (επικόλληση) και πάτα Enter. / Paste it into PowerShell and press Enter.</p>
+<p id="addr"></p>
+</div>
+<p id="err" style="display:none">TikTok did not return a code. Close this tab and run <code>.\factory.ps1 auth-tiktok</code> again.</p>
+<script>
+const url = location.href;
+if (!new URLSearchParams(location.search).get("code")) { document.getElementById("ok").style.display = "none";
+  document.getElementById("err").style.display = "block"; }
+document.getElementById("addr").textContent = url;
+document.getElementById("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(url); document.getElementById("done").textContent = "✓ OK"; }
+  catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("addr"));
+    getSelection().removeAllRanges(); getSelection().addRange(r); document.getElementById("done").textContent = "Ctrl+C"; }
+};
+</script>
+</main></body></html>
